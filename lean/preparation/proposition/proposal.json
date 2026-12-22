@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "We conjecture that P₂(4, k) for k > 2 has multiple nonisomorphic cospectral mates.",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 < k →\n    ∃ G H : SimpleGraph (Fin (4 + k + 2)),\n      AreCospectral G (doubleStar 4 k) ∧ AreCospectral H (doubleStar 4 k) ∧\n        IsEmpty (G ≃g doubleStar 4 k) ∧ IsEmpty (H ≃g doubleStar 4 k) ∧ IsEmpty (G ≃g H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f95d39298ddf0b03cd465aff3d930b9e5e5dbe1",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement over simple graphs on a finite vertex set: the double star is built from an explicit adjacency relation, cospectral graphs are those whose integer adjacency matrices have equal characteristic polynomials, and for every number of leaves above two at the second centre the statement asks for two graphs that are cospectral with the double star, not isomorphic to it and not isomorphic to each other.",
+      "credit": "Emily Barranca and Michael D. Barrus pose the conjecture in the conclusion of the edition. Their Theorem 2.3, item (iii), whose full proof the edition attributes to its reference 3, the doctoral thesis of Emily Barranca, lists these double stars among those not determined by their spectrum when the other centre has at least one leaf, which gives one mate. The preceding sentences of Section 4 give examples: three cospectral graphs when the other centre has three or five leaves, two when it has four or six leaves and at least four mates when it has seven. No later proof or counterexample was found.",
+      "motivation": "A proof would show that every double star with four leaves at one centre and more than two at the other shares its spectrum with at least two other graphs that are pairwise non-isomorphic, extending the single mate given by Theorem 2.3 of the edition and the computer data of Section 4 to all sizes. A counterexample would be such a double star with at most one cospectral mate.",
+      "statement": "For every integer $k>2$, the double star $P_2(4,k)$ has two cospectral mates that are not isomorphic to each other. That is, there are graphs $G$ and $H$ on $k+6$ vertices, each having the same adjacency spectrum as $P_2(4,k)$ and neither isomorphic to $P_2(4,k)$, such that $G$ is not isomorphic to $H$.",
+      "title": "Two non-isomorphic cospectral mates for double stars with four leaves at one centre"
+    },
+    "zh": {
+      "contribution": "在有限顶点集上简单图之上的 Lean 陈述：双星由显式的邻接关系给出，同谱是指整数邻接矩阵有相同的特征多项式；对第二个中心多于两片叶的每种情形，陈述要求存在两个与双星同谱、不同构于双星且彼此不同构的图。",
+      "credit": "Emily Barranca 与 Michael D. Barrus 在原文结论中提出该猜想。他们的定理 2.3 第 (iii) 项（原文称其完整证明见参考文献 3，即 Emily Barranca 的博士论文）将另一中心至少有一片叶时的这类双星列为不由谱确定的双星，从而给出一个同谱伴图。第 4 节此前的句子给出例子：另一中心有三片或五片叶时有三个与之同谱的图，有四片或六片叶时有两个，有七片叶时至少有四个同谱伴图。未发现此后的证明或反例。",
+      "motivation": "若得证，则每个一端有四片叶、另一端多于两片叶的双星都与至少两个彼此不同构的其他图同谱，从而把原文定理 2.3 给出的一个同谱伴图与第 4 节的计算数据推广到所有规模。反例将是这样一个至多只有一个同谱伴图的双星。",
+      "statement": "对每个整数 $k>2$，双星 $P_2(4,k)$ 有两个彼此不同构的同谱伴图。即存在 $k+6$ 个顶点上的图 $G$ 与 $H$，它们都与 $P_2(4,k)$ 有相同的邻接谱，且都不同构于 $P_2(4,k)$，并且 $G$ 与 $H$ 不同构。",
+      "title": "一端有四片叶的双星具有两个互不同构的同谱伴图"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-172203-FEBA-DoubleStarFourLeavesTwoCospectralMates",
+  "review_scope": {
+    "boundary_cases": "The smallest case covered has three leaves at the second centre, where the edition and the Rust search of this run find three mates. One and two leaves at the second centre are excluded, as in the edition.",
+    "correspondence": {
+      "conclusion": "There are two graphs on the vertex set of the double star whose integer adjacency matrices have the same characteristic polynomial as that of the double star, neither isomorphic to the double star and not isomorphic to each other.",
+      "correspondence": "Equal characteristic polynomials of the integer adjacency matrices is the same as equal spectra, because these matrices are real symmetric and the polynomial determines the eigenvalues with multiplicities; the convention of the edition, the determinant of the adjacency matrix minus the variable times the identity, differs only by a sign that depends on the order. A cospectral graph has the same order, so taking both mates on the vertex set of the double star loses nothing, and isomorphism of graphs on that set is the isomorphism of the edition. Requiring that the two mates are not isomorphic to the double star or to each other matches two non-isomorphic mates.",
+      "definitions": "The function doubleStar gives the double star on a vertex set whose size is the two leaf counts plus two, with vertices zero and one as the adjacent centres, the next block of vertices as the leaves of vertex zero and the remaining vertices as the leaves of vertex one. The function adjacencyInt is the integer adjacency matrix, with adjacency decided classically. AreCospectral asks for equal characteristic polynomials of these matrices. Graph isomorphisms are those of Mathlib, and IsEmpty of the isomorphism type says that no isomorphism exists.",
+      "hypotheses": "The number of leaves at the second centre of the double star is a natural number above two, and the first centre has four leaves.",
+      "reviewer": "site-review-ML7r5CTrNOxvH1a8DXusAT1g9_QMtt-RfhESGxqf4K0",
+      "scope": "Every number of leaves above two at the second centre, with four leaves at the first centre, as in the conjecture.",
+      "source_statement": "Page 10, Section 4, Conclusion, first paragraph, last sentence: We conjecture that P₂(4, k) for k > 2 has multiple nonisomorphic cospectral mates."
+    },
+    "dependencies": "Mathlib simple graphs, graph isomorphisms and characteristic polynomials of integer matrices, with file-scope definitions of the double star on a finite vertex set, of the integer adjacency matrix and of cospectral graphs, following Section 1 and Figure 1.2 of the edition.",
+    "domains": "The number of leaves at the second centre is any natural number above two, and the two mates range over all simple graphs on the vertex set of the double star.",
+    "nonvacuity": "The hypothesis holds for three leaves at the second centre. The Rust search of this run found three mates of that double star with distinct invariants: the disjoint union of the complete bipartite graph with parts of two and three vertices, a path on three vertices and an isolated vertex; a graph with one isolated vertex and a component on eight vertices; and a graph with two isolated vertices and a component on seven vertices. Lean checks in this run, with the pinned Mathlib, confirm adjacencies and non-adjacencies of the double star with four and three leaves, that it is cospectral with itself and that an entry of its adjacency matrix equals one.",
+    "preparer": "site-publication-1f95d39298ddf0b03cd465aff3d930b9e5e5dbe1",
+    "reviewer": "site-review-ML7r5CTrNOxvH1a8DXusAT1g9_QMtt-RfhESGxqf4K0",
+    "source_sha256": "bcbbd5b7b520cc4f62333616a2913a27535cb012c46939d296268ddd14ae26e0",
+    "target_digest": "9b4624d46616ebd37f295c35473fa30452afe1fe85dce662900509f5f13c3b6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emily Barranca",
+      "Michael D. Barrus"
+    ],
+    "locator": "Page 10, Section 4, Conclusion, first paragraph, last sentence",
+    "path": "README.md",
+    "prior_credit": "Emily Barranca and Michael D. Barrus pose the conjecture in the conclusion of the edition. Their Theorem 2.3, item (iii), whose full proof the edition attributes to its reference 3, the doctoral thesis of Emily Barranca, lists these double stars among those not determined by their spectrum when the other centre has at least one leaf, which gives one mate. The preceding sentences of Section 4 give examples: three cospectral graphs when the other centre has three or five leaves, two when it has four or six leaves and at least four mates when it has seven. No later proof or counterexample was found.",
+    "revision": "1f95d39298ddf0b03cd465aff3d930b9e5e5dbe1",
+    "sha256": "bcbbd5b7b520cc4f62333616a2913a27535cb012c46939d296268ddd14ae26e0"
+  },
+  "source_digest": "bcbbd5b7b520cc4f62333616a2913a27535cb012c46939d296268ddd14ae26e0",
+  "sources": {
+    "README.md": {
+      "sha256": "bcbbd5b7b520cc4f62333616a2913a27535cb012c46939d296268ddd14ae26e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The double star with `a` leaves at one centre and `b` leaves at the other, written `P2(a,b)`\nin the edition. Its vertex set is `Fin (a + b + 2)`: vertices `0` and `1` are the two adjacent\ncentres, vertices `2` to `a + 1` are the leaves of vertex `0`, and vertices `a + 2` to `a + b + 1`\nare the leaves of vertex `1`. -/\ndef doubleStar (a b : ℕ) : SimpleGraph (Fin (a + b + 2)) :=\n  SimpleGraph.fromRel fun u v =>\n    (u.val = 0 ∧ v.val = 1) ∨\n      (u.val = 0 ∧ 2 ≤ v.val ∧ v.val < a + 2) ∨\n      (u.val = 1 ∧ a + 2 ≤ v.val)\n\n/-- The integer adjacency matrix of a simple graph on `Fin n`, with entry `1` for adjacent\nvertices and `0` otherwise. Adjacency is decided classically, so no decidability instance is\nneeded. -/\nnoncomputable def adjacencyInt {n : ℕ} (G : SimpleGraph (Fin n)) : Matrix (Fin n) (Fin n) ℤ :=\n  fun i j => @ite ℤ (G.Adj i j) (Classical.propDecidable _) 1 0\n\n/-- Two graphs on the same vertex set are cospectral when their adjacency matrices have the same\ncharacteristic polynomial, equivalently the same eigenvalues with multiplicities. -/\ndef AreCospectral {n : ℕ} (G H : SimpleGraph (Fin n)) : Prop :=\n  (adjacencyInt G).charpoly = (adjacencyInt H).charpoly\n\n/-- The conjecture of Barranca and Barrus in the conclusion of arXiv 2506.06934v1: for every\n`k > 2` the double star `P2(4,k)` has two cospectral mates that are not isomorphic to each other,\nthat is, two graphs on the same `k + 6` vertices that have its spectrum, are not isomorphic to it\nand are not isomorphic to one another. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 < k →\n    ∃ G H : SimpleGraph (Fin (4 + k + 2)),\n      AreCospectral G (doubleStar 4 k) ∧ AreCospectral H (doubleStar 4 k) ∧\n        IsEmpty (G ≃g doubleStar 4 k) ∧ IsEmpty (H ≃g doubleStar 4 k) ∧ IsEmpty (G ≃g H)\n",
+    "state": "preparing",
+    "target_digest": "9b4624d46616ebd37f295c35473fa30452afe1fe85dce662900509f5f13c3b6e"
+  },
+  "target_id": "proposition"
+}
