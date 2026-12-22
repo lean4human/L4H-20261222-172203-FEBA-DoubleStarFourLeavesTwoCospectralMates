@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least allowed second-center count is three, so the reference graph has nine vertices. The separate one-leaf and two-leaf cases are outside the strict inequality in the last sentence of the source paragraph.",
+      "clause": "source-claim",
+      "conclusion": "The conjunction requires each candidate to have the prescribed spectrum, and the three IsEmpty conditions prohibit an isomorphism from either candidate to the double star and between the candidates themselves.",
+      "definitions": "The graph fromRel is the symmetrization of the displayed relation with loops removed. The first distinguished vertex is connected to the second and four leaves, and the second to the remaining leaves. Equal integral adjacency characteristic polynomials encode equality of the real symmetric spectra with multiplicities.",
+      "dependencies": "The target uses Mathlib finite simple graphs, graph isomorphisms, integer matrices and characteristic polynomials. The local declaration defining fromRel agrees with undirected adjacency. The fixed submitted file independently elaborated under Lean 4.35.0 with trust zero and warnings treated as errors.",
+      "hypotheses": "The source fixes four leaves on one side and the other count strictly above two. The finite vertex type contains both centers and the two leaf groups, with no additional restriction such as connectedness or acyclicity on the candidate mates.",
+      "nonvacuity": "At the smallest admitted leaf count three, an independent exact enumeration of sorted binary row multisets checked 15311 matrices and found at least three different non-original component-size and degree signatures with the same adjacency spectrum. For example the three signatures consist of components of sizes one and eight, one and one and seven, and one and three and five. The signature of the connected double star instead has a single component of size nine. At leaf count four, the check found two other signatures, consistent with the source. These are finite checks only.",
+      "quantifiers": "The number of second-center leaves ranges over all natural numbers strictly greater than two. Both existential witnesses range separately over all simple graphs of the forced order, with no connectedness assumption.",
+      "scope_and_credit": "Emily Barranca and Michael D. Barrus are the two documented authors. Section 1 defines the double star and Theorem 2.3 gives existence of at least one mate. The final sentence of the Conclusion first paragraph asks for multiple mates; the statement does not rely on a claimed later proof. The assigned narrow leaf quotes the exact conjecture and its assumptions and proposal retain its preceding motivation. Other sentences of the Conclusion are outside this assigned leaf.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9b07fb695720900f701e87cc1be85e75efd3a7fa443324c5f9b774d8b1ae6e3",
+  "repository": "lean4human/L4H-20261222-172203-FEBA-DoubleStarFourLeavesTwoCospectralMates",
+  "reviewer_operation": "site-review-ML7r5CTrNOxvH1a8DXusAT1g9_QMtt-RfhESGxqf4K0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned passage is specifically the last sentence of the first paragraph of the Conclusion on the tenth PDF page. I independently read the complete page and the definition in Section 1 and item three of Theorem 2.3 on page three. The two graph mates quantified by the target must each have adjacencies with the same characteristic polynomial as the double star and must be nonisomorphic both to that graph and to one another. The construction of the reference graph uses exactly the two centers and both disjoint sets of leaves, and the finite vertex type has the order forced by equality of spectra. All terms and all cases in the sentence are covered.",
+  "source_digest": "bcbbd5b7b520cc4f62333616a2913a27535cb012c46939d296268ddd14ae26e0",
+  "target_id": "proposition"
+}
