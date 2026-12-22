@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-172203-FEBA-DoubleStarFourLeavesTwoCospectralMates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9b4624d46616ebd37f295c35473fa30452afe1fe85dce662900509f5f13c3b6e",
+      "source": {
+        "revision": "1f95d39298ddf0b03cd465aff3d930b9e5e5dbe1",
+        "path": "README.md",
+        "sha256": "bcbbd5b7b520cc4f62333616a2913a27535cb012c46939d296268ddd14ae26e0",
+        "authors": [
+          "Emily Barranca",
+          "Michael D. Barrus"
+        ],
+        "locator": "Page 10, Section 4, Conclusion, first paragraph, last sentence",
+        "prior_credit": "Emily Barranca and Michael D. Barrus pose the conjecture in the conclusion of the edition. Their Theorem 2.3, item (iii), whose full proof the edition attributes to its reference 3, the doctoral thesis of Emily Barranca, lists these double stars among those not determined by their spectrum when the other centre has at least one leaf, which gives one mate. The preceding sentences of Section 4 give examples: three cospectral graphs when the other centre has three or five leaves, two when it has four or six leaves and at least four mates when it has seven. No later proof or counterexample was found."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k>2$, the double star $P_2(4,k)$ has two cospectral mates that are not isomorphic to each other. That is, there are graphs $G$ and $H$ on $k+6$ vertices, each having the same adjacency spectrum as $P_2(4,k)$ and neither isomorphic to $P_2(4,k)$, such that $G$ is not isomorphic to $H$.",
+          "title": "Two non-isomorphic cospectral mates for double stars with four leaves at one centre",
+          "value": "A proof would show that every double star with four leaves at one centre and more than two at the other shares its spectrum with at least two other graphs that are pairwise non-isomorphic, extending the single mate given by Theorem 2.3 of the edition and the computer data of Section 4 to all sizes. A counterexample would be such a double star with at most one cospectral mate."
+        },
+        "zh": {
+          "statement": "对每个整数 $k>2$，双星 $P_2(4,k)$ 有两个彼此不同构的同谱伴图。即存在 $k+6$ 个顶点上的图 $G$ 与 $H$，它们都与 $P_2(4,k)$ 有相同的邻接谱，且都不同构于 $P_2(4,k)$，并且 $G$ 与 $H$ 不同构。",
+          "title": "一端有四片叶的双星具有两个互不同构的同谱伴图",
+          "value": "若得证，则每个一端有四片叶、另一端多于两片叶的双星都与至少两个彼此不同构的其他图同谱，从而把原文定理 2.3 给出的一个同谱伴图与第 4 节的计算数据推广到所有规模。反例将是这样一个至多只有一个同谱伴图的双星。"
+        }
+      }
+    }
+  }
 }
